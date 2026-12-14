@@ -5,3 +5,38 @@ on:
   push:
     branches:
       - main
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        shell: pwsh
+        run: |
+          cd desktop_app/aht25_monitor
+          python -m pip install --upgrade pip
+          if (Test-Path requirements.txt) {
+            pip install -r requirements.txt
+          }
+          pip install pyinstaller PySide6 pyqtgraph pyserial numpy pandas matplotlib
+
+      - name: Build EXE
+        shell: pwsh
+        run: |
+          cd desktop_app/aht25_monitor
+          pyinstaller --noconfirm --clean --onefile --windowed --name AHT25_Monitor --collect-all PySide6 --collect-all pyqtgraph main.py
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: AHT25_Monitor-Windows-Python313
+          path: desktop_app/aht25_monitor/dist/AHT25_Monitor.exe
