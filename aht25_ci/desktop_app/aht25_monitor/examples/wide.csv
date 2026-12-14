@@ -1,0 +1,2 @@
+timestamp_iso,source,ch0_t,ch0_h,ch0_ah,ch0_ok,ch1_t,ch1_h,ch1_ah,ch1_ok,ch2_t,ch2_h,ch2_ah,ch2_ok,ch3_t,ch3_h,ch3_ah,ch3_ok,ch4_t,ch4_h,ch4_ah,ch4_ok,ch5_t,ch5_h,ch5_ah,ch5_ok,ch6_t,ch6_h,ch6_ah,ch6_ok,ch7_t,ch7_h,ch7_ah,ch7_ok
+2026-11-28T10:00:00+00:00,USB,23.45,48.10,9.88,True,23.72,49.20,10.18,True,,,,,,,,,,,,,,,,,,,,,,,

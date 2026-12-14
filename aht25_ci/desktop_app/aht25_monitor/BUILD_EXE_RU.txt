@@ -1,0 +1,6 @@
+Для получения готового Windows EXE используйте GitHub Actions.
+Подробная инструкция находится в корне архива: BUILD_EXE_VIA_GITHUB_RU.txt.
+Workflow: .github/workflows/build-windows-exe.yml
+
+Сборка выполняется на Windows x64 с Python 3.13. Готовый файл AHT25_Monitor.exe будет доступен как Artifact в завершённом запуске workflow.
+Локальный build_windows.bat оставлен как альтернативный способ сборки непосредственно на Windows.
