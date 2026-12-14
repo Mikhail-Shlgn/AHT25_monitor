@@ -11,7 +11,7 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - name: Download project
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Python
@@ -26,32 +26,29 @@ jobs:
             Where-Object { $_.FullName -notmatch '\\(\.git|venv|\.venv|dist|build)\\' }
 
           if (!$files) {
-            Write-Host "Python files found:"
-            Get-ChildItem -Recurse -Filter *.py | Select-Object FullName
             throw "main.py not found"
           }
 
           $app = $files | Select-Object -First 1
-          $app.DirectoryName | Out-File -FilePath $env:GITHUB_ENV -Append
-          $app.FullName | Out-File -FilePath "$env:GITHUB_WORKSPACE\entry.txt"
+          "APP_SCRIPT=$($app.FullName)" » $env:GITHUB_ENV
 
       - name: Install dependencies
         shell: pwsh
         run: |
           python -m pip install --upgrade pip
-          $req = Join-Path $env:GITHUB_WORKSPACE $env:GITHUB_ENV
-          $app = Get-Content "$env:GITHUB_WORKSPACE\entry.txt"
+          $app = $env:APP_SCRIPT
           $dir = Split-Path $app
+
           if (Test-Path "$dir\requirements.txt") {
             pip install -r "$dir\requirements.txt"
           }
+
           pip install pyinstaller PySide6 pyqtgraph pyserial numpy pandas matplotlib
 
       - name: Build EXE
         shell: pwsh
         run: |
-          $app = Get-Content "$env:GITHUB_WORKSPACE\entry.txt"
-          pyinstaller --noconfirm --clean --onefile --windowed --name AHT25_Monitor --collect-all PySide6 --collect-all pyqtgraph --distpath "$env:GITHUB_WORKSPACE\dist" "$app"
+          pyinstaller --noconfirm --clean --onefile --windowed --name AHT25_Monitor --collect-all PySide6 --collect-all pyqtgraph --distpath "$env:GITHUB_WORKSPACE\dist" "$env:APP_SCRIPT"
 
       - name: Upload EXE
         uses: actions/upload-artifact@v4
