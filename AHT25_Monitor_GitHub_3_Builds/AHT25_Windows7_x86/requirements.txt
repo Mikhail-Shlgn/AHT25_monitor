@@ -1,0 +1,5 @@
+# Windows 7 SP1 x86 — Python 3.8.10 32-bit / Qt 5
+PyQt5==5.15.9
+pyqtgraph==0.13.3
+numpy==1.24.4
+pyserial==3.5
